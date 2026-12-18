@@ -48,6 +48,7 @@ a{color:#ffffff}
 .big a{display:block;font:600 19px Sora,sans-serif;padding:13px 0;border-top:1px solid rgba(255,255,255,.3);text-decoration:none}
 .big button{all:unset;box-sizing:border-box;display:block;width:100%;font:600 19px Sora,sans-serif;padding:13px 0;border-top:1px solid rgba(255,255,255,.3);cursor:pointer;color:#fff}
 .big button:focus-visible{outline:2px solid #fff}
+.big button.hide{font:500 14px Inter,sans-serif;border:0;padding:0 0 10px;width:auto;text-decoration:underline;color:rgba(255,255,255,.85)}
 .big :is(a,button) span{display:block;font:400 14px Inter,sans-serif;color:rgba(255,255,255,.85)}
 .ln{opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
 .open .ln{opacity:1;transform:none;filter:none}
@@ -73,7 +74,6 @@ a{color:#ffffff}
 <section class="pan"><div class="face">Experience</div><div class="body">
   <h2>Experience</h2>
   <div class="rows">
-    <div><h3>IT Support and Systems Assistant</h3><span class="sm">Algol Digital Solutions, Harare, Sep 2025 to Jun 2026</span><p class="sm" style="margin:6px 0 0">Client network checks, database clean-up and query checks, and step-by-step guides for SME clients.</p></div>
     <div><h3>IT Intern</h3><span class="sm">Ministry of National Housing and Social Amenities, Feb 2024 to Aug 2025</span><p class="sm" style="margin:6px 0 0">Hardware and network fixes, Active Directory, SAP user admin, Windows patching and Office 365.</p></div>
     <div><h3>BSc Honours, Business Management Systems Design and Applications</h3><span class="sm">University of Zimbabwe, Upper Second (2.1), 2026</span></div>
   </div>
@@ -96,7 +96,7 @@ a{color:#ffffff}
   <h3>AI tools</h3>
   <div class="tags"><span>Claude and Claude Code</span><span>Gemini API</span><span>ChatGPT</span><span>Microsoft Copilot</span><span>Kiro</span><span>Google Stitch</span><span>Atlassian Rovo</span><span>Neo4j</span></div>
   <h3>Systems and IT</h3>
-  <div class="tags"><span>Active Directory</span><span>SAP user admin</span><span>Windows 10 and 11</span><span>Office 365</span><span>Networking</span><span>Ubuntu</span><span>MQTT and TLS</span></div>
+  <div class="tags"><span>Active Directory</span><span>SAP user admin</span><span>Windows 10 and 11</span><span>Office 365</span><span>Networking</span><span>Ubuntu</span><span>MQTT and TLS</span><span>Client network checks</span><span>Database clean-up</span><span>SQL query checks</span></div>
   <h3>Certificates</h3>
   <div class="tags"><span>AWS Cloud Fundamentals</span><span>Cisco Cybersecurity</span><span>Mastercard Cybersecurity (Forage)</span><span>British Airways Data Science (Forage)</span></div>
 </div></section>
@@ -240,7 +240,12 @@ requestAnimationFrame(frame);
 const u=['katsenga','kimberlye'].reverse().join(''),d=['com','gmail'].reverse().join('.'),e=u+'@'+d,a=document.getElementById('em');
 a.firstChild.textContent=e;a.href='mailto:'+e;
 const p=document.getElementById('ph');
-p.addEventListener('click',()=>{const n=['263','787','933','157'],x=document.createElement('a');x.href='https://wa.me/'+n.join('');x.textContent='+'+n[0]+' '+n[1].slice(0,2)+' '+n[1].slice(2)+n[2].slice(0,2)+' '+n[2].slice(2)+n[3];const s=document.createElement('span');s.textContent='Phone and WhatsApp';x.append(s);p.replaceWith(x)});
+const n=['263','787','933','157'],x=document.createElement('a'),h=document.createElement('button');
+x.href='https://wa.me/'+n.join('');x.textContent='+'+n[0]+' '+n[1].slice(0,2)+' '+n[1].slice(2)+n[2].slice(0,2)+' '+n[2].slice(2)+n[3];
+const s=document.createElement('span');s.textContent='Phone and WhatsApp';x.append(s);
+h.type='button';h.className='hide';h.textContent='Hide my number';
+p.addEventListener('click',()=>{p.replaceWith(x);x.after(h)});
+h.addEventListener('click',()=>{h.remove();x.replaceWith(p)});
 }
 </script>
 </body>
