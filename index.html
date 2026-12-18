@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kimberly Elsie Katsenga</title>
+<meta name="claude:search" content="A personal portfolio website set in a bright, warm office with big windows and a city view. A woman standing on the right grabs small glass tablets out of the air and tosses them onto the screen as the visitor swipes, revealing About, Experience, Projects, Skills and Contact. Holographic glass panels in a realistic setting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1e1712;--dim:#5b4c40;--glass-ink:#fbfdff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#cdbba3;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;font-weight:600}
+a{color:#ffffff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="track">
+<div id="stage">
+<style>
+#stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1500px;background:#cdbba3 url(office.jpg) center/cover no-repeat}
+#stage::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,246,232,.72) 0%,rgba(255,244,228,.35) 30%,rgba(255,240,220,0) 55%),linear-gradient(0deg,rgba(60,38,20,.28),transparent 30%);pointer-events:none}
+#me{position:absolute;bottom:0;z-index:4;filter:drop-shadow(-10px 6px 24px rgba(60,35,15,.28)) saturate(1.03)}
+.glow{position:absolute;left:0;top:0;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(190,235,255,.55) 30%,rgba(140,210,255,.18) 60%,transparent);mix-blend-mode:screen;z-index:5;pointer-events:none;opacity:0}
+.load{position:absolute;right:5vw;bottom:5vh;z-index:9;font-size:14px;color:var(--dim)}
+</style>
+<canvas id="me" aria-label="Kimberly standing in an office"></canvas>
+<div class="glow" id="glow"></div>
+<p class="load" id="load">Loading…</p>
+
+<style>
+.mini,.pan{position:absolute;left:0;top:0;border-radius:18px;color:var(--glass-ink);background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(210,235,255,.14) 40%,rgba(120,160,200,.16));border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 30px rgba(255,255,255,.12),0 0 24px rgba(170,225,255,.45),0 18px 50px rgba(50,30,15,.25);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);transform-origin:50% 50%;will-change:transform;text-shadow:0 1px 8px rgba(30,40,60,.35)}
+.mini{background:linear-gradient(150deg,rgba(255,255,255,.3),rgba(80,105,135,.34) 45%,rgba(35,48,68,.45));width:128px;height:84px;display:grid;place-items:center;font:600 15px Sora,sans-serif;cursor:pointer;z-index:6;padding:0}
+.mini::after{content:"";position:absolute;left:14px;right:14px;bottom:14px;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(255,255,255,.2))}
+.pan{width:min(620px,92vw);max-height:80svh;display:flex;flex-direction:column;z-index:8;visibility:hidden;background:linear-gradient(150deg,rgba(255,255,255,.24),rgba(70,95,125,.38) 35%,rgba(28,38,55,.55))}
+.face{position:absolute;inset:0;display:grid;place-items:center;font:600 76px Sora,sans-serif;opacity:var(--f,1);pointer-events:none}
+.body{padding:30px 32px 30px;overflow:auto;opacity:var(--c,0)}
+.body h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+.body h3{font-size:17px;margin:0 0 2px}
+.body p{margin:0 0 12px;color:#fff}
+.sm{font-size:14.5px;color:rgba(255,255,255,.88)}
+.rows>div{padding:11px 0;border-top:1px solid rgba(255,255,255,.3)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.tags span{font-size:14px;padding:4px 11px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4)}
+.links a{display:inline-block;margin-right:16px;font-size:14.5px;font-weight:500}
+.big a{display:block;font:600 19px Sora,sans-serif;padding:13px 0;border-top:1px solid rgba(255,255,255,.3);text-decoration:none}
+.big button{all:unset;box-sizing:border-box;display:block;width:100%;font:600 19px Sora,sans-serif;padding:13px 0;border-top:1px solid rgba(255,255,255,.3);cursor:pointer;color:#fff}
+.big button:focus-visible{outline:2px solid #fff}
+.big :is(a,button) span{display:block;font:400 14px Inter,sans-serif;color:rgba(255,255,255,.85)}
+.ln{opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+.open .ln{opacity:1;transform:none;filter:none}
+.open .ln:nth-child(2){transition-delay:.35s}.open .ln:nth-child(3){transition-delay:.9s}.open .ln:nth-child(4){transition-delay:1.5s}.open .ln:nth-child(5){transition-delay:2.1s}
+.last{font:600 clamp(22px,3vw,28px) Sora,sans-serif;margin-top:6px}
+@media(max-width:700px){.body{padding:22px}.body p{font-size:15px;margin-bottom:10px}.body h2{font-size:28px}.mini{width:92px;height:62px;font-size:13px;border-radius:14px}.mini::after{bottom:10px;left:10px;right:10px}.pan{max-height:74svh}}
+</style>
+
+<button class="mini">About</button>
+<button class="mini">Experience</button>
+<button class="mini">Projects</button>
+<button class="mini">Skills</button>
+<button class="mini">Contact</button>
+
+<section class="pan"><div class="face">About</div><div class="body">
+  <h2 class="ln">Hi, I'm Kimberly</h2>
+  <p class="ln">I'm Kimberly Elsie Katsenga, a Harare-based systems designer and builder.</p>
+  <p class="ln">My work sits at the intersection of cybersecurity, software prototyping, and resilient tech that actually works in the real world. From building client-side scam detectors like Unmask to designing secure, low-bandwidth IoT networks for local farmers, I care about making complex systems feel simple, safe, and accessible, even on entry-level phones.</p>
+  <p class="ln">My portfolio reflects a mix of curiosity, practical problem-solving, and a deep respect for the people who use what I build. I like working closely with teams and communities to understand what they actually need, then turning those ideas into dependable digital tools that hold up under pressure.</p>
+  <p class="ln last">Let's build something that lasts.</p>
+</div></section>
+
+<section class="pan"><div class="face">Experience</div><div class="body">
+  <h2>Experience</h2>
+  <div class="rows">
+    <div><h3>IT Support and Systems Assistant</h3><span class="sm">Algol Digital Solutions, Harare, Sep 2025 to Jun 2026</span><p class="sm" style="margin:6px 0 0">Client network checks, database clean-up and query checks, and step-by-step guides for SME clients.</p></div>
+    <div><h3>IT Intern</h3><span class="sm">Ministry of National Housing and Social Amenities, Feb 2024 to Aug 2025</span><p class="sm" style="margin:6px 0 0">Hardware and network fixes, Active Directory, SAP user admin, Windows patching and Office 365.</p></div>
+    <div><h3>BSc Honours, Business Management Systems Design and Applications</h3><span class="sm">University of Zimbabwe, Upper Second (2.1), 2026</span></div>
+  </div>
+</div></section>
+
+<section class="pan"><div class="face">Projects</div><div class="body">
+  <h2>Projects</h2>
+  <div class="rows">
+    <div><h3>ClaimMate</h3><p class="sm">AI agents that build a car-accident insurance claim from photos, for drivers in Zimbabwe. Node.js, Gemini, Neo4j graph.</p><span class="links"><a href="https://claimmate-fd5i.onrender.com">Live app</a><a href="https://github.com/kimberlykatsenga/claimmate">Code</a></span></div>
+    <div><h3>Unmask</h3><p class="sm">Checks EcoCash, WhatsApp and fake-prize messages and shows if they're scams, in plain words. Built with Kiro and Three.js.</p><span class="links"><a href="https://unmask-six.vercel.app">Live app</a><a href="https://github.com/kimberlykatsenga/unmask">Code</a></span></div>
+    <div><h3>LoadProof</h3><p class="sm">A Jira Service Management app with a Rovo AI agent that suggests fair outcomes for delivery complaints. Atlassian Forge.</p></div>
+    <div><h3>Secure MQTT over TLS</h3><p class="sm">A Mosquitto message broker on Ubuntu, locked with my own TLS certificates and passwords on port 8883.</p></div>
+  </div>
+</div></section>
+
+<section class="pan"><div class="face">Skills</div><div class="body">
+  <h2>Skills and tools</h2>
+  <h3>Building</h3>
+  <div class="tags"><span>JavaScript</span><span>Node.js and Express</span><span>HTML and CSS</span><span>Tailwind</span><span>Three.js</span><span>SQL</span><span>Supabase</span><span>Git and GitHub</span></div>
+  <h3>AI tools</h3>
+  <div class="tags"><span>Claude and Claude Code</span><span>Gemini API</span><span>ChatGPT</span><span>Microsoft Copilot</span><span>Kiro</span><span>Google Stitch</span><span>Atlassian Rovo</span><span>Neo4j</span></div>
+  <h3>Systems and IT</h3>
+  <div class="tags"><span>Active Directory</span><span>SAP user admin</span><span>Windows 10 and 11</span><span>Office 365</span><span>Networking</span><span>Ubuntu</span><span>MQTT and TLS</span></div>
+  <h3>Certificates</h3>
+  <div class="tags"><span>AWS Cloud Fundamentals</span><span>Cisco Cybersecurity</span><span>Mastercard Cybersecurity (Forage)</span><span>British Airways Data Science (Forage)</span></div>
+</div></section>
+
+<section class="pan"><div class="face">Contact</div><div class="body">
+  <h2>Let's talk</h2>
+  <p>Open to roles in IT, cybersecurity, data and AI, and to building things together.</p>
+  <div class="big">
+    <a id="em" href="#">Email<span>Email</span></a>
+    <button id="ph" type="button">Show my number<span>Phone and WhatsApp</span></button>
+    <a href="https://www.linkedin.com/in/kimberly-katsenga-572a24257">LinkedIn<span>linkedin.com/in/kimberly-katsenga</span></a>
+    <a href="https://github.com/kimberlykatsenga">GitHub<span>github.com/kimberlykatsenga</span></a>
+  </div>
+</div></section>
+
+<style>
+.intro{position:absolute;left:5vw;top:12vh;max-width:min(520px,40vw);z-index:7}
+.intro h1{font-size:clamp(36px,4.8vw,60px);font-weight:700;letter-spacing:-.01em}
+.intro p{color:var(--dim);font-size:18px;margin:14px 0 26px}
+.hint{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--ink)}
+.hint i{width:22px;height:34px;border:1.5px solid var(--ink);border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--ink);animation:drop 1.6s infinite}
+@keyframes drop{to{transform:translateY(10px);opacity:0}}
+.nav{position:absolute;left:5vw;bottom:4vh;display:flex;gap:8px;z-index:9;flex-wrap:wrap}
+.nav button{font:500 14px Inter,sans-serif;color:var(--ink);background:rgba(255,250,242,.55);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;padding:0 15px;height:42px;cursor:pointer}
+.nav button.on{color:#fff;background:#2a1f17;border-color:#2a1f17}
+button:focus-visible{outline:2px solid #2a1f17;outline-offset:2px}
+@media(max-width:700px){.intro{top:7svh;left:6vw;max-width:80vw}.intro h1{font-size:31px}.intro p{font-size:15px;margin:8px 0 14px}.nav{bottom:auto;top:1.6svh;left:3vw;right:3vw;gap:5px}.nav button{height:34px;padding:0 10px;font-size:12.5px}}
+</style>
+<div class="intro" id="intro">
+  <h1>Kimberly Elsie Katsenga</h1>
+  <p>Systems designer and builder in Harare, Zimbabwe</p>
+  <span class="hint"><i></i>Swipe up</span>
+</div>
+<nav class="nav" id="nav"><button>About</button><button>Experience</button><button>Projects</button><button>Skills</button><button>Contact</button></nav>
+</div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const track=$('#track'),cv=$('#me'),ctx=cv.getContext('2d'),glow=$('#glow'),intro=$('#intro'),load=$('#load');
+const pans=$$('.pan'),minis=$$('.mini'),navs=$$('#nav button');
+const N=pans.length,INTRO=.6,SEG=2,OUT=.4;
+const CW=600,CH=1053,NF=76;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const eio=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const eo=t=>1-((1-t)**3);
+const span=(u,a,b)=>clamp((u-a)/(b-a));
+
+// frames
+const imgs=[];let loaded=0;
+for(let i=1;i<=NF;i++){const im=new Image();im.onload=()=>{loaded++;load.textContent=loaded<NF?`Loading ${Math.round(loaded/NF*100)}%`:'';};im.src=`f2/${String(i).padStart(3,'0')}.webp`;imgs.push(im)}
+
+// hand position (in frame pixels) at key frames
+const HK=[[1,30,690],[4,15,585],[7,25,420],[10,15,60],[13,45,45],[16,135,30],[19,135,30],[22,150,60],[25,165,45],[28,180,72],[31,195,177],[34,210,303],[37,210,402],[40,210,447],[43,210,447],[46,204,447],[49,180,492],[52,144,567],[55,90,699],[58,45,864],[61,15,954],[64,20,1040],[76,20,1040]];
+function handF(f){for(let k=1;k<HK.length;k++){const[a,x0,y0]=HK[k-1],[b,x1,y1]=HK[k];if(f<=b){const t=clamp((f-a)/(b-a));return[lerp(x0,x1,t),lerp(y0,y1,t)]}}return[20,1040]}
+
+let vh=innerHeight,W=innerWidth,phone=false,box={x:0,y:0,w:0,h:0};
+function size(){
+ vh=innerHeight;W=innerWidth;phone=W<700;
+ track.style.height=((INTRO+N*SEG+OUT)*vh+vh)+'px';
+ const h=phone?vh*.74:vh,w=h*CW/CH,cx=phone?W*.66:W*.79;
+ box={x:cx-w*.55,y:vh-h,w,h};
+ cv.style.left=box.x+'px';cv.style.width=w+'px';cv.style.height=h+'px';
+ const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(h*d);
+}
+size();addEventListener('resize',size);
+const toScreen=([x,y])=>[box.x+x/CW*box.w,box.y+y/CH*box.h];
+
+function homes(i,t){
+ const D=phone?[[.15,.36],[.15,.47],[.15,.58],[.15,.69],[.15,.8]]:[[.47,.2],[.6,.27],[.45,.4],[.59,.47],[.5,.62]];
+ const [x,y]=D[i];return[x*W+Math.cos(t*.45+i*1.7)*5,y*vh+Math.sin(t*.6+i*2.1)*7]
+}
+
+function draw(f,idleF,wi){
+ ctx.clearRect(0,0,cv.width,cv.height);
+ const put=(fr,a)=>{if(a<=0)return;const i0=Math.floor(fr),t=fr-i0,A=imgs[clamp(i0,1,NF)-1],B=imgs[clamp(i0+1,1,NF)-1];
+  if(A.complete&&A.naturalWidth){ctx.globalAlpha=a;ctx.drawImage(A,0,0,cv.width,cv.height)}
+  if(t>.01&&B.complete&&B.naturalWidth){ctx.globalAlpha=a*t;ctx.drawImage(B,0,0,cv.width,cv.height)}};
+ put(f,1-wi);put(idleF,wi);ctx.globalAlpha=1;
+}
+function place(el,x,y,s,ry,rz){el.style.transform=`translate3d(${x-el.offsetWidth/2}px,${y-el.offsetHeight/2}px,0) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`}
+
+let openIdx=-1;
+function frame(now){
+ const t=now/1000,P=scrollY/vh;
+ let act=-1,u=0;
+ for(let i=0;i<N;i++){const s=INTRO+i*SEG;if(P>=s&&P<s+SEG){act=i;u=(P-s)/SEG}}
+ if(P>=INTRO+N*SEG){act=N-1;u=.6}
+ if(act===N-1&&u>.74)u=.6;
+ intro.style.opacity=clamp(1-(P/INTRO-.35)/.6);
+ intro.style.transform=`translateY(${-clamp(P/INTRO)*30}px)`;
+
+ const idleF=64+12*(.5-.5*Math.cos(t*.5));
+ let f=64,wi=1,st=null,hold=0,k;
+ const C=[phone?W/2:W*.38,vh*(phone?.5:.5)];
+ if(act>=0){
+  const p=pans[act],m=(phone?92:128)/p.offsetWidth,Hm=homes(act,t);
+  const hs=()=>toScreen(handF(f));
+  if(u<.14){k=span(u,0,.14);f=lerp(4,28,eio(k));wi=1-span(k,0,.25);const H=hs(),e=eio(span(k,.3,.95));st=[lerp(Hm[0],H[0],e),lerp(Hm[1],H[1],e),m,0,-6*e];hold=e}
+  else if(u<.34){k=span(u,.14,.34);f=lerp(28,40,eio(k));wi=0;if(f<34){st=[...hs(),m,0,-6+8*k];hold=1}}
+  else if(u<.78){f=lerp(40,64,eio(span(u,.34,.48)));wi=span(u,.48,.54)*(1-span(u,.73,.78));}
+  else{k=span(u,.78,1);wi=0;
+   if(k<.3)f=lerp(64,40,eio(k/.3));
+   else if(k<.45)f=lerp(40,37,span(k,.3,.45));
+   else if(k<.7)f=lerp(37,25,eio(span(k,.45,.7)));
+   else f=lerp(25,4,eio(span(k,.7,1)));}
+  // panel flight
+  const rel=.24;
+  if(u>=rel&&u<.78){const e=eo(span(u,rel,.42)),H0=toScreen(handF(34));
+   st=[lerp(H0[0],C[0],e),lerp(H0[1],C[1],e)-Math.sin(Math.PI*e)*vh*.1,lerp(m,1,e),55*(1-e),-14*(1-e)];hold=1-span(u,rel,rel+.05);
+   if(e>=1)st[1]+=Math.sin(t*1.1)*2.5}
+  if(u>=.78){k=span(u,.78,1);
+   if(k<.25)st=[C[0],C[1],1,0,0];
+   else if(k<.45){const e=eio(span(k,.25,.45)),H=toScreen(handF(38));st=[lerp(C[0],H[0],e),lerp(C[1],H[1],e)-Math.sin(Math.PI*e)*vh*.05,lerp(1,m,e),-45*e,8*e];hold=e}
+   else if(k<.7){const H=toScreen(handF(f));st=[H[0],H[1],m,0,-6];hold=1}
+   else{const e=eio(span(k,.7,1)),H=toScreen(handF(25));st=[lerp(H[0],Hm[0],e),lerp(H[1],Hm[1],e),m,0,-6*(1-e)];hold=1-e}}
+  const g=(st[2]-m)/(1-m);p.style.setProperty('--c',clamp(g*1.8-.7));p.style.setProperty('--f',clamp(1-g*3));
+  const open=u>.42&&u<.78;if(open&&openIdx!==act){openIdx=act;p.classList.add('open')}
+ }
+ pans.forEach((p,i)=>{if(i===act&&st){p.style.visibility='visible';place(p,...st)}else{p.style.visibility='hidden';if(i!==openIdx||act!==i)p.classList.remove('open')}});
+ if(act<0||!(u>.42&&u<.78))openIdx=-1;
+ draw(f,idleF,wi);
+ const hp=toScreen(handF(wi>.5?70:f));
+ glow.style.transform=`translate3d(${hp[0]}px,${hp[1]}px,0) scale(${.7+.6*hold+.06*Math.sin(t*2)})`;
+ glow.style.opacity=((.12+.8*hold+.05*Math.sin(t*1.6))*(1-wi*.8)).toFixed(3);
+ minis.forEach((el,i)=>{if(i===act&&st){el.style.visibility='hidden';return}el.style.visibility='visible';el.style.opacity=act>=0&&u>.36&&u<.8?.3:1;const[x,y]=homes(i,t);place(el,x,y,1,0,0)});
+ navs.forEach((b,i)=>b.classList.toggle('on',i===act&&u>.4&&u<.8));
+ requestAnimationFrame(frame);
+}
+const go=i=>scrollTo({top:(INTRO+i*SEG+SEG*.55)*vh,behavior:'smooth'});
+navs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+minis.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+requestAnimationFrame(frame);
+}
+</script>
+<script>
+{
+const u=['katsenga','kimberlye'].reverse().join(''),d=['com','gmail'].reverse().join('.'),e=u+'@'+d,a=document.getElementById('em');
+a.firstChild.textContent=e;a.href='mailto:'+e;
+const p=document.getElementById('ph');
+p.addEventListener('click',()=>{const n=['263','787','933','157'],x=document.createElement('a');x.href='https://wa.me/'+n.join('');x.textContent='+'+n[0]+' '+n[1].slice(0,2)+' '+n[1].slice(2)+n[2].slice(0,2)+' '+n[2].slice(2)+n[3];const s=document.createElement('span');s.textContent='Phone and WhatsApp';x.append(s);p.replaceWith(x)});
+}
+</script>
+</body>
+</html>
